@@ -13,8 +13,14 @@ Output: False
 """
 
 def has_duplicates(product_ids):
-    # Your implementation here
-    pass
+    seen = set()
+    for product_id in product_ids:  
+        if product_id in seen:
+            return True
+        seen.add(product_id)
+    return False     
+# I used a set for this question due to its effectivness and speed when adding, removing or checking values.
+# Sets use hash tables to indetify exactly where values are making the operation of them extremely quick, but in turn lack order.
 
 
 """
@@ -29,18 +35,21 @@ task_queue.add_task("Email follow-up")
 task_queue.add_task("Code review")
 task_queue.remove_oldest_task() → "Email follow-up"
 """
+from collections import deque
 
 class TaskQueue:
     def __init__(self):
-        # Your initialization here
-        pass
+        self.queue = deque()
 
     def add_task(self, task):
-        pass
+        self.append(task)
 
     def remove_oldest_task(self):
-        pass
-
+        if not self.queue:
+            return None
+        return self.queue.popleft()
+# I used a Queue (specifically a double-ended queue) for this problem because it allows values to both be added to the back of the queue and removed from the front.
+# The deque uses the append() and popleft() commands to quickly add and remove tasks.
 
 """
 Problem 3: Unique Value Counter
@@ -57,10 +66,12 @@ tracker.get_unique_count() → 2
 
 class UniqueTracker:
     def __init__(self):
-        pass
+        self.unique_values = set()
 
     def add(self, value):
-        pass
+        self.unique_values.add(value)
 
     def get_unique_count(self):
-        pass
+        return len(self.unique_values)
+# I once again used a set for its speed, specifically when identifyinge how many different values appear.
+# Like before hash tables are used for and the operation is very quick.
